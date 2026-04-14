@@ -1,0 +1,35 @@
+model_name: segformer_b0
+# encoder_weights: 预训练权重来源
+#   - "imagenet": 从网络下载 ImageNet 预训练权重
+#   - null: 不使用预训练权重，从头训练
+#   - 也可在下面 encoder_weights_path 指定本地文件路径
+encoder_weights: null
+
+# 方案一：本地预训练权重路径（safetensors 或 .pt 文件）
+# 如果设置了此路径，优先从此文件加载，忽略 encoder_weights
+# 例如: ./checkpoints/mit_b0_imagenet/model.safetensors
+encoder_weights_path: ./checkpoints/mit_b0_imagenet/model.safetensors
+
+num_classes: 7
+img_size: [720, 1280]
+# 720×1280 + SegFormer attention 很吃显存；batch 24 易 OOM。8×5=40 有效批量；6800/8=850 步且 850%5=0 无尾批丢梯度。
+batch_size: 8
+epochs: 50
+lr: 0.002
+weight_decay: 0.0001
+loss_type: dice_focal
+precision: bf16
+compile: false
+grad_accumulation_steps: 5
+max_grad_norm: 1.0
+warmup_epochs: 5
+checkpoint_dir: ./checkpoints
+log_dir: ./logs
+class_names:
+  - road
+  - sidewalk
+  - building
+  - wall
+  - fence
+  - vegetation
+  - background

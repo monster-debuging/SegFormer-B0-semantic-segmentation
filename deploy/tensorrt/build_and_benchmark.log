@@ -1,0 +1,3 @@
+build_engine_trt_python workspace_gb=4 BF16=False
+
+=== BENCHMARK (python) batch=1 iters=50 shape=(1, 3, 736, 1280) mean_ms=4.1884

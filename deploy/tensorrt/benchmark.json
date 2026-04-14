@@ -1,0 +1,23 @@
+{
+  "build": {
+    "success": true,
+    "engine_path": "checkpoints/model_new_fp16.engine",
+    "engine_size_mb": 16.672466278076172,
+    "build_time_s": 21.494746208190918,
+    "method": "tensorrt_python_api"
+  },
+  "benchmark": {
+    "success": true,
+    "mean_latency_ms": 4.188399706035852,
+    "throughput_qps": 238.7546724728569,
+    "iterations": 50,
+    "batch": 1,
+    "method": "tensorrt_python_runtime",
+    "elapsed_s": 0.20941998530179262
+  },
+  "accuracy": {
+    "verified": true,
+    "max_err": 0.0032053589820861816,
+    "mean_err": 0.00212583988904953
+  }
+}
